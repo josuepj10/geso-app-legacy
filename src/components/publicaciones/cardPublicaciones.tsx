@@ -5,8 +5,9 @@ interface CardProps {
   title: string
   text: React.ReactNode
   image: string
-  button: string
-  href: string
+  /** El botón solo se muestra si hay texto y enlace. */
+  button?: string
+  href?: string
   imageClass?: string
 }
 

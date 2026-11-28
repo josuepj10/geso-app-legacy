@@ -1,0 +1,1101 @@
+{
+  "areas": [
+    {
+      "_id": "area-democracia-de-genero-y-participacion-ciudadana",
+      "titulo": "Democracia de género y participación ciudadana",
+      "slug": "democracia-de-genero-y-participacion-ciudadana",
+      "imagen": "/images/proyectos/democracia-de-genero.webp",
+      "descripcionSeo": "Proyectos de GESO con FUNDEMUCA, el SICA, el NDI y municipalidades de Costa Rica para promover la igualdad y la participación ciudadana.",
+      "orden": 1
+    },
+    {
+      "_id": "area-violencia-de-genero-y-prevencion",
+      "titulo": "Violencia de género y prevención",
+      "slug": "violencia-de-genero-y-prevencion",
+      "imagen": "/images/proyectos/violencia-de-genero-y-prevencion.webp",
+      "descripcionSeo": "Proyectos de GESO con la UNGL, el INAMU, el BID y el PNUD para prevenir la violencia contra las mujeres en Costa Rica y América Latina.",
+      "orden": 2
+    },
+    {
+      "_id": "area-migracion-y-derechos-humanos",
+      "titulo": "Migración y derechos humanos",
+      "slug": "migracion-y-derechos-humanos",
+      "imagen": "/images/proyectos/migracion-y-derechos-humanos.webp",
+      "descripcionSeo": "Proyectos de GESO con REDNAM, la DGME, la OIT y la OIM sobre los derechos de las personas migrantes y refugiadas en Costa Rica.",
+      "orden": 3
+    },
+    {
+      "_id": "area-medios-de-comunicacion-y-cultura",
+      "titulo": "Medios de comunicación y cultura",
+      "slug": "medios-de-comunicacion-y-cultura",
+      "imagen": "/images/proyectos/medios-de-comunicacion.webp",
+      "descripcionSeo": "Manuales para periodistas, la guía del COLPER y programas radiales como Gente sin Fronteras, con enfoque de derechos humanos.",
+      "orden": 4
+    },
+    {
+      "_id": "area-genero-y-comercio-internacional",
+      "titulo": "Género y comercio internacional",
+      "slug": "genero-y-comercio-internacional",
+      "imagen": "/images/proyectos/genero-y-comercio-internacional.webp",
+      "descripcionSeo": "Investigación y foros de GESO sobre cómo los tratados y la política comercial afectan de forma diferenciada a mujeres y hombres en Centroamérica.",
+      "orden": 5,
+      "introduccion": "Propuestas pioneras que analizan cómo los tratados y dinámicas comerciales afectan de manera diferenciada a mujeres y hombres.",
+      "video": {
+        "titulo": "Foro Desafios de género para el comercio exterior de Costa Rica (18 de julio de 2024).",
+        "url": "https://www.youtube.com/watch?v=0rjmUrA1wsY"
+      }
+    }
+  ],
+  "proyectos": [
+    {
+      "_id": "proyecto-genero-y-comercio-internacional",
+      "titulo": "Género y Comercio Internacional",
+      "periodo": "2024",
+      "area": "democracia-de-genero-y-participacion-ciudadana",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "genero0b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "genero0s0",
+              "text": "En GESO investigamos y publicamos el ensayo “Género y Comercio Internacional: avances y desafíos, en alianza con FOMEECARD. Además, organizamos el foro “Desafíos de género para el comercio exterior de Costa Rica”. Con esta iniciativa buscamos visibilizar cómo los tratados comerciales afectan de manera diferenciada a mujeres y hombres, generando propuestas para una economía más inclusiva.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/democracia/genero-y-comercio-internacional.webp",
+      "textoBoton": "Ver publicación",
+      "enlace": "https://drive.google.com/file/d/19JzPpGPpjCqLZkrbRYWVISh_G7e584lr/view",
+      "orden": 1,
+      "destacado": true,
+      "resumen": "En GESO investigamos y publicamos el ensayo “Género y Comercio Internacional: avances y desafíos, en alianza con FOMEECARD. Además, organizamos el foro “Desafíos de género para el comercio exterior de Costa Rica”. Con esta iniciativa buscamos ...",
+      "ordenInicio": 2
+    },
+    {
+      "_id": "proyecto-apoyo-tecnico-a-fundemuca",
+      "titulo": "Apoyo técnico a FUNDEMUCA",
+      "periodo": "2022-2024",
+      "area": "democracia-de-genero-y-participacion-ciudadana",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "apoyo-1b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "apoyo-1s0",
+              "text": "Acompañamos el Programa Internacional de Alto Rendimiento (PIAR) “Alcalde Tomás Rodríguez Bolaños”, una iniciativa conjunta de FUNDEMUCA y el Ayuntamiento de Valladolid (España). Contribuimos al fortalecimiento de capacidades municipales en Centroamérica y el Caribe, con un enfoque de participación ciudadana y equidad.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/democracia/apoyo-tecnico-a-fundemuca.webp",
+      "textoBoton": "Conocer más",
+      "enlace": "",
+      "orden": 2
+    },
+    {
+      "_id": "proyecto-consultorias-en-el-sica",
+      "titulo": "Consultorías en el SICA",
+      "periodo": "2009-2012",
+      "area": "democracia-de-genero-y-participacion-ciudadana",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "consul2b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "consul2s0",
+              "text": "Elaboramos diagnósticos y lineamientos para la Política Regional de Igualdad y Equidad de Género (PRIEG-SICA), en conjunto con COMMCA/SICA e instituciones nacionales. Este trabajo sentó bases regionales para la transversalización de género en políticas de integración y seguridad.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/democracia/consultorias-en-el-sica.webp",
+      "textoBoton": "Ver documento",
+      "enlace": "",
+      "orden": 3
+    },
+    {
+      "_id": "proyecto-observacion-electoral-con-enfoque-de-genero",
+      "titulo": "Observación electoral con enfoque de género",
+      "periodo": "2010-2011",
+      "area": "democracia-de-genero-y-participacion-ciudadana",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "observ3b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "observ3s0",
+              "text": "Brindamos asistencia técnica en Guatemala y El Salvador, con el NDI y otras organizaciones, para promover la observación electoral con perspectiva de género. Además, compartimos experiencias de Costa Rica sobre la transición de cuotas mínimas a la paridad política.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/democracia/observacion-electoral-con-enfoque-de-genero.webp",
+      "textoBoton": "Ver memoria",
+      "enlace": "",
+      "orden": 4
+    },
+    {
+      "_id": "proyecto-politicas-locales-en-san-jose-cartago-y-alajuela",
+      "titulo": "Políticas locales en San José, Cartago y Alajuela",
+      "periodo": "2005-2007",
+      "area": "democracia-de-genero-y-participacion-ciudadana",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "politi4b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "politi4s0",
+              "text": "Apoyamos a las municipalidades de San José, Cartago y Alajuela en el diseño y aprobación de sus políticas locales de igualdad y equidad de género. Nuestro aporte incluyó asistencia técnica, metodológica y la facilitación de procesos participativos con autoridades y comunidades.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/democracia/politicas-locales-en-san-jose-cartago-y-alajuela.webp",
+      "textoBoton": "Ver resultados",
+      "enlace": "",
+      "orden": 5
+    },
+    {
+      "_id": "proyecto-gestion-municipal-y-equidad-de-genero",
+      "titulo": "Gestión municipal y equidad de género",
+      "periodo": "2005",
+      "area": "democracia-de-genero-y-participacion-ciudadana",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "gestio5b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "gestio5s0",
+              "text": "En GESO desarrollamos, junto con la Unión Nacional de Gobiernos Locales (UNGL), el proyecto “Gestión municipal y equidad de género”. A través de talleres y asesoría técnica, impulsamos la institucionalización del enfoque de género en los planes estratégicos municipales, creando las bases para políticas locales inclusivas.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/democracia/gestion-municipal-y-equidad-de-genero.webp",
+      "textoBoton": "Leer experiencia",
+      "enlace": "",
+      "orden": 6
+    },
+    {
+      "_id": "proyecto-ciudadania-y-poder-local",
+      "titulo": "Ciudadanía y Poder Local",
+      "periodo": "2002",
+      "area": "democracia-de-genero-y-participacion-ciudadana",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "ciudad6b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "ciudad6s0",
+              "text": "Producimos el programa radial “Ciudadanía y Poder Local” para el IFAM, con el fin de promover la participación ciudadana durante la primera elección directa de alcaldías en Costa Rica.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/democracia/ciudadania-y-poder-local.webp",
+      "textoBoton": "Escuchar programa",
+      "enlace": "",
+      "orden": 7
+    },
+    {
+      "_id": "proyecto-fortalecimiento-de-politicas-publicas-en-gobiernos-locales",
+      "titulo": "Fortalecimiento de políticas públicas en Gobiernos Locales",
+      "periodo": "2018",
+      "area": "violencia-de-genero-y-prevencion",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "fortal0b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "fortal0s0",
+              "text": "En GESO implementamos este proyecto junto con la Unión Nacional de Gobiernos Locales (UNGL) y el Gobierno de Estados Unidos, con el objetivo de reforzar las capacidades técnicas de las Oficinas de Género municipales en Costa Rica. Realizamos seis talleres regionales y un taller nacional con la participación de 57 municipalidades, donde se compartieron buenas prácticas y se construyó una agenda común para prevenir la violencia y promover la igualdad de género a nivel local.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/violencia/fortalecimiento-de-politicas-publicas-en-gobiernos-locales.webp",
+      "textoBoton": "Ver resultados",
+      "enlace": "https://www.facebook.com/FundacionGESO/videos/747372592288848/",
+      "orden": 1,
+      "destacado": true,
+      "resumen": "En GESO implementamos este proyecto junto con la Unión Nacional de Gobiernos Locales (UNGL) y el Gobierno de Estados Unidos, con el objetivo de reforzar las capacidades técnicas de ...",
+      "ordenInicio": 4
+    },
+    {
+      "_id": "proyecto-estrategia-comunitaria-contra-la-violencia-hacia-las-mujeres",
+      "titulo": "Estrategia comunitaria contra la violencia hacia las mujeres",
+      "periodo": "2017-2018",
+      "area": "violencia-de-genero-y-prevencion",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "estrat1b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "estrat1s0",
+              "text": "Diseñamos y ejecutamos, en alianza con el INAMU, una estrategia comunitaria para el empoderamiento de mujeres en cantones seleccionados de Costa Rica. A través de talleres participativos, impulsamos procesos de liderazgo, organización y prevención de la violencia en todas sus formas.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/violencia/estrategia-comunitaria-contra-la-violencia-hacia-las-mujeres.webp",
+      "textoBoton": "Conocer experiencia",
+      "enlace": "https://www.facebook.com/FundacionGESO/videos/305453366965423/",
+      "orden": 2
+    },
+    {
+      "_id": "proyecto-proyectos-comunitarios-en-tirrases-de-curridabat",
+      "titulo": "Proyectos comunitarios en Tirrases de Curridabat",
+      "periodo": "2016-2017",
+      "area": "violencia-de-genero-y-prevencion",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "proyec2b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "proyec2s0",
+              "text": "En alianza con la Municipalidad de Curridabat y otras instituciones, desarrollamos proyectos como el Programa de formación humana para un proyecto de vida con equidad, Huertas Urbanas y el proceso Es tiempo de cambiar. Estas iniciativas beneficiaron a mujeres costarricenses y migrantes en condición de pobreza, brindándoles herramientas para fortalecer sus competencias personales, sociales y productivas.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/violencia/proyectos-comunitarios-en-tirrases-de-curridabat.webp",
+      "textoBoton": "Ver testimonios",
+      "enlace": "https://www.facebook.com/456345087906362/videos/543691289171741/",
+      "orden": 3
+    },
+    {
+      "_id": "proyecto-investigacion-regional-sobre-violencia-domestica",
+      "titulo": "Investigación regional sobre violencia doméstica",
+      "periodo": "2002",
+      "area": "violencia-de-genero-y-prevencion",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "invest3b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "invest3s0",
+              "text": "En GESO colaboramos con el Banco Interamericano de Desarrollo (BID) en la investigación Violencia doméstica: intervenciones para su prevención y tratamiento. El estudio analizó políticas y planes nacionales en Brasil, Bolivia, Chile y Costa Rica, identificando lecciones aprendidas y propuestas para mejorar la atención de la violencia en América Latina.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/violencia/investigacion-regional-sobre-violencia-domestica.webp",
+      "textoBoton": "Descargar publicación BID",
+      "enlace": "https://publications.iadb.org/es/publicacion/14280/violencia-domestica-intervenciones-para-su-prevencion-y-tratamiento-3-planes",
+      "orden": 4
+    },
+    {
+      "_id": "proyecto-informes-regionales-sobre-violencia-de-genero-en-america-lat",
+      "titulo": "Informes regionales sobre violencia de género en América Latina y el Caribe",
+      "periodo": "1999-2000",
+      "area": "violencia-de-genero-y-prevencion",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "inform4b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "inform4s0",
+              "text": "Lideramos, junto con el PNUD, un estudio en 18 países de la región para evaluar la situación de la violencia de género contra las mujeres. Este trabajo comparativo se convirtió en una referencia regional para la elaboración de políticas públicas y estrategias de prevención.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/violencia/informes-regionales-sobre-violencia-de-genero-en-america-latina-y-el-caribe.webp",
+      "textoBoton": "Consultar informe PNUD",
+      "enlace": "",
+      "orden": 5
+    },
+    {
+      "_id": "proyecto-secretaria-tecnica-de-la-rednam",
+      "titulo": "Secretaría Técnica de la REDNAM",
+      "periodo": "2018-2019",
+      "area": "migracion-y-derechos-humanos",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "secret0b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "secret0s0",
+              "text": "Entre 2018 y 2019, en GESO asumimos la Secretaría Técnica de la Red Nacional de Organizaciones Civiles para las Migraciones (REDNAM). Durante este período impulsamos la participación en la Conferencia Regional sobre Migración (CRM) y fortalecimos las acciones de acompañamiento, protección e integración de personas migrantes, refugiadas y apátridas en Costa Rica.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/migracion/secretaria-tecnica-de-la-rednam.webp",
+      "textoBoton": "Visitar sitio de REDNAM",
+      "enlace": "https://rednam.org/",
+      "orden": 1,
+      "destacado": true,
+      "resumen": "Entre 2018 y 2019, en GESO asumimos la Secretaría Técnica de la Red Nacional de Organizaciones Civiles para las Migraciones (REDNAM). Durante este período impulsamos la participación en la Conferencia Regional sobre Migración (CRM) y fortalecimos las acciones de ...",
+      "ordenInicio": 1
+    },
+    {
+      "_id": "proyecto-diagnostico-del-contexto-migratorio-en-costa-rica",
+      "titulo": "Diagnóstico del contexto migratorio en Costa Rica",
+      "periodo": "jun-ago 2017",
+      "area": "migracion-y-derechos-humanos",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "diagno1b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "diagno1s0",
+              "text": "En GESO elaboramos este diagnóstico para la Dirección General de Migración y Extranjería (DGME), con apoyo de la Unión Europea (MIEUX). El estudio ofrece un panorama integral sobre inmigración y emigración en Costa Rica, abordando los procesos de integración social, los retos de las comunidades migrantes y las herramientas institucionales disponibles.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/migracion/diagnostico-del-contexto-migratorio-en-costa-rica.webp",
+      "textoBoton": "Consultar diagnóstico",
+      "enlace": "https://docs.google.com/document/d/e/2PACX-1vTDbEuh7DX00N9CApMxgEFL37--1xXKfLE4GE20Y1CcyinVuAk1RuLKmi0goRDlf8Urlv3lT0-FTXcv/pub",
+      "orden": 2
+    },
+    {
+      "_id": "proyecto-plataforma-regional-sobre-la-resolucion-1325",
+      "titulo": "Plataforma Regional sobre la Resolución 1325",
+      "periodo": "2016",
+      "area": "migracion-y-derechos-humanos",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "plataf2b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "plataf2s0",
+              "text": "En GESO participamos en la I Reunión de la Plataforma Regional para la implementación de la Resolución 1325 de la ONU sobre mujeres, paz y seguridad. El encuentro, realizado en Guatemala, reunió a gobiernos, sociedad civil y organismos internacionales de Centroamérica, con el objetivo de fortalecer la participación de las mujeres en procesos de seguridad y justicia.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/migracion/plataforma-regional-sobre-la-resolucion-1325-2016.webp",
+      "textoBoton": "Más información",
+      "enlace": "",
+      "orden": 3
+    },
+    {
+      "_id": "proyecto-mujeres-sin-fronteras",
+      "titulo": "Mujeres sin fronteras",
+      "periodo": "2002-2010",
+      "area": "migracion-y-derechos-humanos",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "mujere3b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "mujere3s0",
+              "text": "Mujeres Sin Fronteras impulsa la defensa de los derechos humanos de mujeres migrantes y refugiadas. En su sitio oficial encontrará información sobre sus programas, acciones de acompañamiento, incidencia social y trabajo comunitario en favor de una migración digna e inclusiva.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/migracion/portada-web.webp",
+      "textoBoton": "Explorar sitio web",
+      "enlace": "https://www.mujeressinfronteras.org/",
+      "orden": 4
+    },
+    {
+      "_id": "proyecto-seminario-sobre-politica-migratoria-integral",
+      "titulo": "Seminario sobre política migratoria integral",
+      "periodo": "2006",
+      "area": "migracion-y-derechos-humanos",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "semina4b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "semina4s0",
+              "text": "En alianza con el Foro Permanente sobre Población Migrante y Refugiada, en GESO organizamos un seminario nacional en el Colegio de Abogados de Costa Rica. Con el apoyo de UNIFEM/ONU, se discutieron lineamientos para una política migratoria integral, aportando propuestas para la nueva Ley de Migración y Extranjería de Costa Rica.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/migracion/seminario-sobre-politica-migratoria-integral-2006.webp",
+      "textoBoton": "Ver memorias del seminario",
+      "enlace": "http://www.generoysociedad.com/geso/wp-content/uploads/2011/08/Agenda-Provisional-seminario-migrantes-2006-1.pdf",
+      "orden": 5
+    },
+    {
+      "_id": "proyecto-oit-trabajadoras-migrantes-y-trafico-de-mujeres",
+      "titulo": "OIT: trabajadoras migrantes y tráfico de mujeres",
+      "periodo": "2001",
+      "area": "migracion-y-derechos-humanos",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "oit-tr5b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "oit-tr5s0",
+              "text": "En colaboración con la ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "oit-tr5s1",
+              "text": "Organización Internacional del Trabajo (OIT)",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "oit-tr5s2",
+              "text": ", en GESO realizamos un estudio sobre las condiciones de las trabajadoras migrantes en Costa Rica y los riesgos asociados a la trata de personas. El informe se convirtió en un referente para la formulación de políticas laborales y de protección de derechos.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/migracion/oit-trabajadoras-migrantes-y-trafico-de-mujeres.webp",
+      "textoBoton": "Descargar publicación OIT",
+      "enlace": "",
+      "orden": 6
+    },
+    {
+      "_id": "proyecto-mujeres-ninos-y-ninas-migrantes",
+      "titulo": "Mujeres, niños y niñas migrantes",
+      "periodo": "2000",
+      "area": "migracion-y-derechos-humanos",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "mujere6b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "mujere6s0",
+              "text": "En GESO desarrollamos un estudio en colaboración con la ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "mujere6s1",
+              "text": "OIM y FLACSO",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "mujere6s2",
+              "text": ", como insumo para la V Conferencia Regional sobre Migración (Proceso Puebla). El documento analiza la situación de mujeres, niños y niñas migrantes en la región y los principales desafíos en materia de protección y derechos humanos.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/migracion/mujeres-ninos-y-ninas-migrantes.webp",
+      "textoBoton": "Consultar documento",
+      "enlace": "",
+      "orden": 7
+    },
+    {
+      "_id": "proyecto-manual-para-periodistas-sobre-migracion-y-refugio",
+      "titulo": "Manual para periodistas sobre migración y refugio",
+      "periodo": "2024",
+      "area": "medios-de-comunicacion-y-cultura",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "manual0b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "manual0s0",
+              "text": "En GESO elaboramos, junto con ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "manual0s1",
+              "text": "ACNUR, el Banco Mundial y Aacrom ",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "manual0s2",
+              "text": ", un manual práctico para periodistas que cubren temas de migración y refugio. La publicación ofrece herramientas para una cobertura ética, responsable y con enfoque de derechos humanos, contribuyendo a contrarrestar estereotipos y narrativas negativas.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/medios/manual-para-periodistas-sobre-migracion-y-refugio.webp",
+      "textoBoton": "Descargar manual",
+      "enlace": "https://www.acnur.org/sites/default/files/2024-11/manual_para_periodistas_acnur_2024.pdf",
+      "orden": 1,
+      "destacado": true,
+      "resumen": "En GESO elaboramos, junto con ACNUR, el Banco Mundial y Aacrom, un manual práctico para periodistas que cubren temas de migración y refugio. La publicación ofrece herramientas para ...",
+      "ordenInicio": 3
+    },
+    {
+      "_id": "proyecto-capitulo-en-la-guia-de-cobertura-periodistica-del-colper",
+      "titulo": "Capítulo en la Guía de Cobertura Periodística del COLPER",
+      "periodo": "2024",
+      "area": "medios-de-comunicacion-y-cultura",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "capitu1b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "capitu1s0",
+              "text": "En alianza con el ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "capitu1s1",
+              "text": "Colegio de Periodistas de Costa Rica (COLPER)",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "capitu1s2",
+              "text": ", ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "capitu1s3",
+              "text": "ACNUR",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "capitu1s4",
+              "text": " y ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "capitu1s5",
+              "text": "Aacrom",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "capitu1s6",
+              "text": ", desarrollamos el capítulo sobre cobertura periodística con enfoque de derechos humanos en migración y refugio. Esta guía fortalece la práctica profesional de la comunicación en el país.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/medios/capitulo-en-la-guia-de-cobertura-periodistica-del-colper.webp",
+      "textoBoton": "Ver guía completa",
+      "enlace": "https://colper.or.cr/wp-content/uploads/2024/09/Guia_cobertura_-periodistica_web.pdf",
+      "orden": 2
+    },
+    {
+      "_id": "proyecto-programa-radial-gente-sin-fronteras",
+      "titulo": "Programa radial Gente sin Fronteras",
+      "periodo": "2002-2010",
+      "area": "medios-de-comunicacion-y-cultura",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "progra2b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "progra2s0",
+              "text": "Durante ocho años produjimos y transmitimos el programa radial Gente sin Fronteras, un espacio pionero que visibilizó las voces de la población migrante y promovió la convivencia positiva entre personas costarricenses y migrantes. Este programa recibió el ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "progra2s1",
+              "text": "Premio Jorge Vargas Gené",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "progra2s2",
+              "text": " del Colegio de Periodistas de Costa Rica por su aporte a la comunicación inclusiva.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/medios/gente-sin-fronteras.webp",
+      "textoBoton": "Escuchar programa",
+      "enlace": "",
+      "orden": 3
+    },
+    {
+      "_id": "proyecto-programas-radiales-para-promover-la-ciudadania",
+      "titulo": "Programas radiales para promover la ciudadanía",
+      "periodo": "2002",
+      "area": "medios-de-comunicacion-y-cultura",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "progra3b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "progra3s0",
+              "text": "Producimos programas radiales en alianza con instituciones nacionales:",
+              "marks": []
+            }
+          ]
+        },
+        {
+          "_type": "block",
+          "_key": "progra3b1",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "progra3s1",
+              "text": "“Ciudadanía y Poder Local”",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "progra3s2",
+              "text": " con el IFAM, para fomentar la participación en la primera elección directa de alcaldes/as.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        },
+        {
+          "_type": "block",
+          "_key": "progra3b2",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "progra3s3",
+              "text": "“La Voz del Tribunal” ",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "progra3s4",
+              "text": " con el TSE, orientado a informar y motivar la participación ciudadana durante el mismo proceso electoral.",
+              "marks": []
+            }
+          ],
+          "listItem": "bullet",
+          "level": 1
+        }
+      ],
+      "imagen": "/images/proyectos/medios/radiales.webp",
+      "textoBoton": "Más información",
+      "enlace": "",
+      "orden": 4
+    }
+  ],
+  "publicaciones": [
+    {
+      "_id": "publicacion-manual-para-periodistas-informar-sobre-personas-refugiadas-y",
+      "titulo": "Manual para periodistas: informar sobre personas refugiadas y migrantes frente a los desafíos de la movilidad humana",
+      "periodo": "2024",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "pub0b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "pub0s0",
+              "text": "En alianza con ACNUR, Banco Mundial y Aacrom. Una guía esencial para periodistas que cubren temas de migración y refugio. Incluye herramientas sobre verificación de hechos, narrativas responsables y marcos normativos de Costa Rica y Centroamérica. Busca promover una cobertura con enfoque de derechos, ética y empática.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/publicaciones/manual-para-periodistas-sobre-migracion-y-refugio.webp",
+      "textoBoton": "Descargar manual",
+      "enlace": "https://www.acnur.org/sites/default/files/2024-11/manual_para_periodistas_acnur_2024.pdf",
+      "orden": 1
+    },
+    {
+      "_id": "publicacion-capitulo-cobertura-periodistica-con-enfoque-de-derechos-huma",
+      "titulo": "Capítulo: Cobertura periodística con enfoque de derechos humanos en migración y refugio",
+      "periodo": "2024",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "pub1b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "pub1s0",
+              "text": "Parte de la ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "pub1s1",
+              "text": "Guía de Cobertura Periodística",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "pub1s2",
+              "text": " del Colegio de Periodistas de Costa Rica (COLPER). GESO elaboró este capítulo en conjunto con ACNUR y Aacrom, ofreciendo recomendaciones prácticas para periodistas que trabajan temas de migración y refugio.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/publicaciones/capitulo-en-la-guia-de-cobertura-periodistica-del-colper2.webp",
+      "textoBoton": "Ver guía",
+      "enlace": "https://colper.or.cr/wp-content/uploads/2024/09/Guia_cobertura_-periodistica_web.pdf?fbclid=IwY2xjawFqVZJleHRuA2FlbQIxMAABHUz8ebCZxeO1APnm55NqEXhzbx-t_U5bqYjoml9BkcCGqa-8w6V6EnhqQw_aem_QddrsA9ix8d0bxNUoNn1Ow",
+      "orden": 2
+    },
+    {
+      "_id": "publicacion-genero-y-comercio-internacional-avances-y-desafios",
+      "titulo": "Género y Comercio Internacional: avances y desafíos",
+      "periodo": "2024",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "pub2b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "pub2s0",
+              "text": "Ensayo de Ana Isabel García Quesada, publicado por GESO y FOMEECARD. Analiza cómo los tratados comerciales impactan de manera diferenciada a mujeres y hombres en Centroamérica. Señala retos pendientes para lograr una política comercial inclusiva y equitativa en la región del SICA.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/publicaciones/genero-y-comercio-internacional-avances-y-desafios-2024.webp",
+      "textoBoton": "Leer publicación",
+      "enlace": "https://drive.google.com/file/d/19JzPpGPpjCqLZkrbRYWVISh_G7e584lr/view",
+      "orden": 3
+    },
+    {
+      "_id": "publicacion-diagnostico-del-contexto-migratorio-de-costa-rica",
+      "titulo": "Diagnóstico del contexto migratorio de Costa Rica",
+      "periodo": "2017",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "pub3b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "pub3s0",
+              "text": "Estudio para la Dirección General de Migración y Extranjería y MIEUX. Proporciona un panorama actualizado sobre los flujos migratorios en Costa Rica, retos en materia de integración y políticas públicas con perspectiva de derechos.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/publicaciones/diagnostico-del-contexto-migratorio-de-costa-rica-2017.webp",
+      "textoBoton": "Consultar diagnóstico",
+      "enlace": "https://docs.google.com/document/d/e/2PACX-1vTDbEuh7DX00N9CApMxgEFL37--1xXKfLE4GE20Y1CcyinVuAk1RuLKmi0goRDlf8Urlv3lT0-FTXcv/pub",
+      "orden": 4
+    },
+    {
+      "_id": "publicacion-marco-normativo-de-costa-rica-en-materia-de-equidad-de-gener",
+      "titulo": "Marco normativo de Costa Rica en materia de equidad de género",
+      "periodo": "2016",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "pub4b0",
+          "style": "normal",
+          "markDefs": [
+            {
+              "_type": "link",
+              "_key": "pub4l0",
+              "href": "mailto:info@generoysociedad.com"
+            }
+          ],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "pub4s0",
+              "text": "Documento de trabajo con un listado actualizado de normativa vigente hasta octubre de 2016. Incluye ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "pub4s1",
+              "text": "16 leyes internacionales ratificadas y 50 leyes específicas nacionales",
+              "marks": [
+                "strong"
+              ]
+            },
+            {
+              "_type": "span",
+              "_key": "pub4s2",
+              "text": ", relacionadas con derechos políticos, laborales, salud, violencia, migración, niñez y juventud. \n\n Solicitar el documento a: ",
+              "marks": []
+            },
+            {
+              "_type": "span",
+              "_key": "pub4s7",
+              "text": "info@generoysociedad.com",
+              "marks": [
+                "pub4l0"
+              ]
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/publicaciones/marco-normativo-de-costa-rica-en-materia-de-equidad-de-genero.webp",
+      "textoBoton": "",
+      "enlace": "",
+      "orden": 5
+    },
+    {
+      "_id": "publicacion-genero-y-seguridad-democratica",
+      "titulo": "Género y seguridad democrática",
+      "periodo": "2002–2003",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "pub5b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "pub5s0",
+              "text": "Texto de Enrique Gomáriz y Ana Isabel García. Explora la relación entre género, paz y seguridad desde una perspectiva conceptual y metodológica. Publicado en la revista Aportes Andinos y en la conferencia “Reproducción de la Pobreza, Gobernabilidad Democrática y Equidad de Género”.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/publicaciones/genero-y-seguridad-democratica-marco-conceptual-y-criterios-metodologicos.webp",
+      "textoBoton": "Ver documento",
+      "enlace": "https://docs.google.com/document/d/e/2PACX-1vQOsA-QpmcKoB-7cOHAh9PtEIPIJulP1p3XDth_-TIbTFoq1jO0c8whWa8gNDMZuixtov05KHwQxFVN/pub",
+      "orden": 6
+    },
+    {
+      "_id": "publicacion-violencia-domestica-intervenciones-para-su-prevencion-y-trat",
+      "titulo": "Violencia doméstica: intervenciones para su prevención y tratamiento",
+      "periodo": "2002",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "pub6b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "pub6s0",
+              "text": "Investigación de GESO publicada por el BID. Analiza planes nacionales contra la violencia doméstica en Brasil, Bolivia, Chile y Costa Rica, presentando lecciones aprendidas y recomendaciones para nuevas políticas públicas.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/publicaciones/violencia-domestica-intervenciones-para-su-prevencion-y-tratamiento.webp",
+      "textoBoton": "Ver publicación BID",
+      "enlace": "https://publications.iadb.org/es/publicacion/14280/violencia-domestica-intervenciones-para-su-prevencion-y-tratamiento-3-planes",
+      "orden": 7
+    },
+    {
+      "_id": "publicacion-mujeres-ninos-y-ninas-migrantes-situacion-actual-y-desafios",
+      "titulo": "Mujeres, niños y niñas migrantes: situación actual y desafíos para la región",
+      "periodo": "2000",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "pub7b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "pub7s0",
+              "text": "Documento base del Seminario Regional organizado con OIM y FLACSO. Estudia la situación de mujeres y menores migrantes en Centroamérica, aportando insumos para la V Conferencia Regional sobre Migración (Washington, 2000).",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/publicaciones/mujeres-ninos-y-ninas-migrantes-situacion-actual-y-desafios-para-la-region.webp",
+      "textoBoton": "Consultar documento",
+      "enlace": "",
+      "orden": 8
+    },
+    {
+      "_id": "publicacion-genero-y-desastres",
+      "titulo": "Género y Desastres",
+      "periodo": "1999",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "pub8b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "pub8s0",
+              "text": "Investigación tras el huracán Mitch en Centroamérica. Explora la relación entre género, gestión de desastres y desarrollo sostenible, subrayando la necesidad de incorporar la perspectiva de género en políticas de prevención.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/publicaciones/genero-y-desastres.webp",
+      "textoBoton": "Descargar publicación",
+      "enlace": "",
+      "orden": 9
+    },
+    {
+      "_id": "publicacion-genero-y-ciudadania-en-centroamerica-otra-mirada-al-horizont",
+      "titulo": "Género y Ciudadanía en Centroamérica: otra mirada al horizonte",
+      "periodo": "1996",
+      "descripcion": [
+        {
+          "_type": "block",
+          "_key": "pub9b0",
+          "style": "normal",
+          "markDefs": [],
+          "children": [
+            {
+              "_type": "span",
+              "_key": "pub9s0",
+              "text": "Análisis sobre participación, exclusión y ciudadanía de las mujeres en Centroamérica en los años 90. Ofrece perspectivas conceptuales y escenarios futuros sobre género y ciudadanía en la región.",
+              "marks": []
+            }
+          ]
+        }
+      ],
+      "imagen": "/images/proyectos/publicaciones/genero-y-ciudadania-en-centroamerica.webp",
+      "textoBoton": "Descargar",
+      "enlace": "",
+      "orden": 10
+    }
+  ]
+}

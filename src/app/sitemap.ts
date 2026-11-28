@@ -1,26 +1,25 @@
 import type { MetadataRoute } from "next"
+import { SITE_URL } from "@/lib/site"
+import { sanityFetch } from "@/sanity/lib/client"
+import { AREAS_SLUGS } from "@/sanity/lib/queries"
 
-const BASE_URL = "https://www.fundaciongeso.com"
-
-// Solo páginas con contenido. Las provisionales (eventos, impacto,
+// Páginas fijas con contenido. Las provisionales (eventos, impacto,
 // geso-en-medios, terminos) quedan fuera hasta que tengan contenido.
-const rutas = [
+const rutasFijas = [
   "",
   "/nosotros/sobre-geso",
   "/nosotros/competencias-y-capacidades",
   "/nosotros/principios",
   "/nosotros/alianzas",
   "/proyectos",
-  "/proyectos/democracia-de-genero-y-participacion-ciudadana",
-  "/proyectos/violencia-de-genero-y-prevencion",
-  "/proyectos/migracion-y-derechos-humanos",
-  "/proyectos/medios-de-comunicacion-y-cultura",
-  "/proyectos/genero-y-comercio-internacional",
   "/publicaciones-y-recursos",
   "/apoyanos",
 ]
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Las páginas de áreas salen de Sanity, así un área nueva entra sola al sitemap.
+  const areas = await sanityFetch<{ slug: string }[]>({ query: AREAS_SLUGS, tags: ["area"] })
+  const rutas = [...rutasFijas, ...areas.map((a) => `/proyectos/${a.slug}`)]
   const lastModified = new Date()
-  return rutas.map((ruta) => ({ url: `${BASE_URL}${ruta}`, lastModified }))
+  return rutas.map((ruta) => ({ url: `${SITE_URL}${ruta}`, lastModified }))
 }
