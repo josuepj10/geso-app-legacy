@@ -1,5 +1,10 @@
 # Actualizaciones automáticas de dependencias.
-# Dependabot abre un pull request al mes; cada uno debe pasar la vista previa de Vercel antes de fusionarse.
+# Dependabot abre como máximo un pull request al mes, con las versiones menores y los
+# parches juntos. Cada uno debe pasar la vista previa de Vercel antes de fusionarse.
+#
+# No propone versiones mayores (por ejemplo, TypeScript 5 → 6): suelen traer cambios
+# que rompen el código y requieren a alguien que programe. Esas se actualizan a mano,
+# en su propia rama, cuando haya quien las revise.
 version: 2
 updates:
   - package-ecosystem: "npm"
@@ -7,6 +12,10 @@ updates:
     schedule:
       interval: "monthly"
     open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
     groups:
       # Versiones menores y parches juntos en un solo PR, para no llenar el repositorio de PRs.
       menores-y-parches:
