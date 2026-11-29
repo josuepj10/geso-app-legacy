@@ -2,7 +2,7 @@
 
 Código del sitio [www.fundaciongeso.com](https://www.fundaciongeso.com), de la Fundación Género y Sociedad (GESO), Costa Rica.
 
-Es un sitio Next.js con páginas estáticas. El **carrusel y el bloque "Colabora" del inicio, las noticias del inicio, los proyectos, las áreas, las publicaciones, los logos de alianzas, el contacto y las redes del footer y los botones de Apóyanos** se editan en el panel de Sanity (`/admin`) y el sitio se actualiza solo: en unos 5 minutos, o en segundos si el webhook está configurado. Los textos fijos de Nosotros y Apóyanos y el menú siguen escritos en el código.
+Es un sitio Next.js con páginas estáticas. El **carrusel y el bloque "Colabora" del inicio, las noticias del inicio, los proyectos, las áreas, las publicaciones, los eventos, las apariciones en medios, los logos de alianzas, el contacto y las redes del footer y los botones de Apóyanos** se editan en el panel de Sanity (`/admin`) y el sitio se actualiza solo: en unos 5 minutos, o en segundos si el webhook está configurado. Los textos fijos de Nosotros y Apóyanos y el menú siguen escritos en el código.
 
 ## Tecnología
 
@@ -61,7 +61,7 @@ Requiere cargar `SANITY_REVALIDATE_SECRET` en Vercel y que `www.fundaciongeso.co
 | URL | `https://www.fundaciongeso.com/api/revalidate-tag` |
 | Dataset | `production` |
 | Eventos | Create, Update, Delete |
-| Filtro | `_type in ["area", "proyecto", "publicacion", "inicio", "configuracion", "alianza"]` |
+| Filtro | `_type in ["area", "proyecto", "publicacion", "inicio", "configuracion", "alianza", "evento", "aparicion"]` |
 | Proyección | `{_type}` |
 | Método | POST |
 | Secret | El valor de `SANITY_REVALIDATE_SECRET` |
@@ -104,6 +104,8 @@ public/images/            Imágenes que siguen en el código
 | Proyectos de un área | "Proyectos por área" |
 | Áreas de proyectos (tarjetas de /proyectos, introducción, video) | "Áreas de proyectos" |
 | Publicaciones | "Publicaciones" |
+| Eventos (próximos y anteriores, según la fecha) | "Eventos" |
+| Notas, entrevistas y podcasts sobre GESO | "GESO en medios" |
 | Botón de un proyecto o publicación | Texto del botón + PDF o enlace externo |
 | Logos de "Somos miembros de" (Alianzas) | "Alianzas (logos)" |
 | Dirección, teléfono, correo y redes del footer | "Configuración del sitio" |
@@ -114,11 +116,16 @@ public/images/            Imágenes que siguen en el código
 | Quiero cambiar… | Archivo |
 | --- | --- |
 | Textos y enlaces del menú | `src/components/menu/menuItems.ts` |
+| Páginas provisionales (Impacto, Términos) | `src/app/(sitio)/impacto/` y `src/app/(sitio)/terminos/` |
 | Textos de las tarjetas de Apóyanos | `src/components/apoyanos/cardsVerticales.tsx` |
 | Textos de Nosotros (Sobre GESO, Principios, Competencias, Alianzas) | `src/app/(sitio)/nosotros/` y `src/components/nosotrosComponents/` |
 | Título y descripción de una página fija (SEO) | El `export const metadata` de su `page.tsx` |
 
 "Inicio" y "Configuración del sitio" son documentos únicos: se editan y publican, pero no se crean ni se borran. Un campo vacío oculta lo que controla (por ejemplo, una red social sin enlace no muestra su ícono).
+
+Eventos y GESO en medios aparecen en el submenú de Nosotros, en el sitemap y en Google solo cuando tienen al menos un elemento publicado; sin contenido muestran un aviso y llevan `noindex`. Un evento pasa solo de "Próximos" a "Anteriores" al día siguiente de su último día (hora de Costa Rica), y los próximos se publican con datos estructurados `Event`.
+
+Formulario de voluntariado: no hay uno propio. Si GESO crea uno (por ejemplo en Google Forms), basta con pegar su enlace en "Configuración del sitio" → "Enlace de \"Postúlate como voluntaria/o\"".
 
 Las tarjetas de proyecto alternan solas la imagen a izquierda y derecha. Un botón solo aparece si tiene texto y un PDF o enlace.
 

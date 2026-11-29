@@ -7,9 +7,9 @@ import { ChevronDown, ChevronUp } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useState, useEffect, useRef } from "react"
 import NavbarButton from "@/components/menu/navbarbutton"
-import { menuItems } from "@/components/menu/menuItems"
+import type { MenuItem } from "@/components/menu/menuItems"
 
-export function Navbar() {
+export function Navbar({ items }: { items: MenuItem[] }) {
   const pathname = usePathname()
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
   const dropdownRef = useRef<HTMLDivElement | null>(null)
@@ -56,7 +56,7 @@ export function Navbar() {
 
         {/* Menú Desktop */}
         <nav aria-label="Menú principal" className="hidden md:flex md:gap-8">
-          {menuItems.map((item) => {
+          {items.map((item) => {
             const isChildActive = item.children?.some(
               (child) => pathname === child.href
             )
