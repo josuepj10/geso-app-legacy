@@ -75,3 +75,74 @@ export const PUBLICACIONES = `*[_type == "publicacion"] | order(orden asc){
 /** "Título" + "(periodo)" tal como se muestra en el sitio. */
 export const tituloConPeriodo = (titulo: string, periodo?: string) =>
   periodo ? `${titulo} (${periodo})` : titulo
+
+// ---------- Etapa 2: inicio, configuración y alianzas ----------
+
+/** Imagen con su punto focal (hotspot), para encuadrarla con object-position. */
+export interface ImagenConFoco {
+  url: string
+  alt?: string
+  hotspot?: { x: number; y: number }
+}
+
+/** "70% 50%" a partir del punto focal elegido en el panel; sin punto focal, centrada. */
+export const encuadre = (imagen?: ImagenConFoco) =>
+  imagen?.hotspot
+    ? `${Math.round(imagen.hotspot.x * 100)}% ${Math.round(imagen.hotspot.y * 100)}%`
+    : undefined
+
+export interface Diapositiva {
+  _key: string
+  imagen: ImagenConFoco
+  titulo: string
+  tituloLargo?: boolean
+  texto?: string
+  boton?: { texto?: string; enlace?: string }
+}
+
+export interface BloqueColabora {
+  imagen: ImagenConFoco
+  titulo: string
+  descripcion?: string
+  textoBoton?: string
+  enlace?: string
+}
+
+export interface Inicio {
+  diapositivas?: Diapositiva[]
+  colabora?: BloqueColabora
+}
+
+export const INICIO = `*[_id == "inicio"][0]{
+  diapositivas[]{ _key, titulo, tituloLargo, texto, boton,
+    "imagen": imagen{ "url": asset->url, alt, hotspot{ x, y } } },
+  colabora{ titulo, descripcion, textoBoton, enlace,
+    "imagen": imagen{ "url": asset->url, hotspot{ x, y } } }
+}`
+
+export interface Configuracion {
+  direccion?: string
+  telefono?: string
+  email?: string
+  facebook?: string
+  instagram?: string
+  youtube?: string
+  enlaceDonar?: string
+  enlaceVoluntariado?: string
+  enlaceAlianzas?: string
+}
+
+export const CONFIGURACION = `*[_id == "configuracion"][0]{
+  direccion, telefono, email, facebook, instagram, youtube,
+  enlaceDonar, enlaceVoluntariado, enlaceAlianzas
+}`
+
+export interface Alianza {
+  _id: string
+  nombre: string
+  logo: string
+}
+
+export const ALIANZAS = `*[_type == "alianza" && defined(logo.asset)] | order(orden asc){
+  _id, nombre, "logo": logo.asset->url
+}`

@@ -2,7 +2,7 @@
 
 Código del sitio [www.fundaciongeso.com](https://www.fundaciongeso.com), de la Fundación Género y Sociedad (GESO), Costa Rica.
 
-Es un sitio Next.js con páginas estáticas. Los **proyectos, las áreas, las publicaciones y las noticias del inicio** se editan en el panel de Sanity (`/admin`) y el sitio se actualiza solo: en unos 5 minutos, o en segundos si el webhook está configurado. El resto del contenido (carrusel, Nosotros, Apóyanos, footer) todavía está escrito en el código.
+Es un sitio Next.js con páginas estáticas. El **carrusel y el bloque "Colabora" del inicio, las noticias del inicio, los proyectos, las áreas, las publicaciones, los logos de alianzas, el contacto y las redes del footer y los botones de Apóyanos** se editan en el panel de Sanity (`/admin`) y el sitio se actualiza solo: en unos 5 minutos, o en segundos si el webhook está configurado. Los textos fijos de Nosotros y Apóyanos y el menú siguen escritos en el código.
 
 ## Tecnología
 
@@ -43,7 +43,7 @@ Están descritas en `.env.example`. **Ninguna es obligatoria:** el sitio compila
 | `NEXT_PUBLIC_SANITY_PROJECT_ID` | Opcional. Por defecto `81jm3n1f` (definido en `src/sanity/env.ts`) |
 | `NEXT_PUBLIC_SANITY_DATASET` | Opcional. Por defecto `production` |
 | `SANITY_REVALIDATE_SECRET` | Opcional. Activa el webhook (actualización en segundos); la misma en Vercel y en Sanity |
-| `SANITY_WRITE_TOKEN` | Solo local y temporal, para `importar-contenido.mjs`. No va en Vercel |
+| `SANITY_WRITE_TOKEN` | Solo local y temporal, para los importadores de `scripts/sanity/`. No va en Vercel |
 
 ## Cómo se publica
 
@@ -61,7 +61,7 @@ Requiere cargar `SANITY_REVALIDATE_SECRET` en Vercel y que `www.fundaciongeso.co
 | URL | `https://www.fundaciongeso.com/api/revalidate-tag` |
 | Dataset | `production` |
 | Eventos | Create, Update, Delete |
-| Filtro | `_type in ["area", "proyecto", "publicacion"]` |
+| Filtro | `_type in ["area", "proyecto", "publicacion", "inicio", "configuracion", "alianza"]` |
 | Proyección | `{_type}` |
 | Método | POST |
 | Secret | El valor de `SANITY_REVALIDATE_SECRET` |
@@ -98,32 +98,40 @@ public/images/            Imágenes que siguen en el código
 
 | Quiero cambiar… | Dónde |
 | --- | --- |
+| Carrusel del inicio (fotos, títulos, textos y botones; de 1 a 5) | "Inicio" → Carrusel |
+| Bloque "Colabora" del inicio | "Inicio" → Bloque Colabora |
 | Noticias del inicio | Proyecto → "Mostrar en el inicio", resumen y posición |
 | Proyectos de un área | "Proyectos por área" |
 | Áreas de proyectos (tarjetas de /proyectos, introducción, video) | "Áreas de proyectos" |
 | Publicaciones | "Publicaciones" |
 | Botón de un proyecto o publicación | Texto del botón + PDF o enlace externo |
+| Logos de "Somos miembros de" (Alianzas) | "Alianzas (logos)" |
+| Dirección, teléfono, correo y redes del footer | "Configuración del sitio" |
+| Enlaces de los botones de Apóyanos | "Configuración del sitio" → Botones de Apóyanos |
 
-**En el código (hasta la siguiente etapa de Sanity):**
+**En el código:**
 
 | Quiero cambiar… | Archivo |
 | --- | --- |
 | Textos y enlaces del menú | `src/components/menu/menuItems.ts` |
-| Carrusel del inicio | `src/components/landing/slider.tsx` |
-| Bloque "Colabora" del inicio | `src/app/(sitio)/page.tsx` |
-| Botones de Apóyanos | `src/components/apoyanos/cardsVerticales.tsx` |
-| Contacto y redes del footer | `src/components/footer.tsx` |
+| Textos de las tarjetas de Apóyanos | `src/components/apoyanos/cardsVerticales.tsx` |
+| Textos de Nosotros (Sobre GESO, Principios, Competencias, Alianzas) | `src/app/(sitio)/nosotros/` y `src/components/nosotrosComponents/` |
 | Título y descripción de una página fija (SEO) | El `export const metadata` de su `page.tsx` |
+
+"Inicio" y "Configuración del sitio" son documentos únicos: se editan y publican, pero no se crean ni se borran. Un campo vacío oculta lo que controla (por ejemplo, una red social sin enlace no muestra su ícono).
 
 Las tarjetas de proyecto alternan solas la imagen a izquierda y derecha. Un botón solo aparece si tiene texto y un PDF o enlace.
 
 ## Respaldo del contenido
 
-El plan gratuito de Sanity no guarda el historial completo. Hacer un respaldo mensual y guardarlo en el Drive de GESO:
+El plan gratuito de Sanity solo guarda 3 días de historial y no tiene respaldos automáticos. Hacer un respaldo mensual (documentos e imágenes) y guardarlo en el Drive de GESO:
 
 ```bash
-npx sanity dataset export production respaldo-AAAA-MM.tar.gz
+npx sanity login          # una sola vez, con una cuenta Administrador del proyecto
+npx sanity dataset export production respaldos/respaldo-AAAA-MM.tar.gz
 ```
+
+La carpeta `respaldos/` está en `.gitignore`: los respaldos no se suben a Git. Para recuperar el contenido: `npx sanity dataset import respaldos/respaldo-AAAA-MM.tar.gz production --replace` (reemplaza lo que haya en el panel; usar solo en caso de pérdida).
 
 ## Contenido inicial
 
@@ -133,7 +141,13 @@ npx sanity dataset export production respaldo-AAAA-MM.tar.gz
 node --env-file=.env.local scripts/sanity/importar-contenido.mjs
 ```
 
-El importador no sobrescribe documentos que ya existan en Sanity salvo que se agregue `--sobrescribir`. No volver a usarlo una vez que GESO edite contenido en el panel.
+La segunda etapa (inicio, configuración y alianzas) se extrajo con `scripts/sanity/extraer-etapa2.mjs` a `scripts/sanity/contenido-etapa2.json` y se importó con:
+
+```bash
+node --env-file=.env.local scripts/sanity/importar-etapa2.mjs
+```
+
+Los importadores no sobrescriben documentos que ya existan en Sanity salvo que se agregue `--sobrescribir`, y aceptan `--simular` para revisar sin subir nada. No volver a usarlos una vez que GESO edite contenido en el panel.
 
 ## Convenciones
 

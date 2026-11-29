@@ -5,8 +5,12 @@ import { defineConfig } from "sanity"
 import { structureTool } from "sanity/structure"
 import { esESLocale } from "@sanity/locale-es-es"
 import { dataset, projectId } from "./src/sanity/env"
-import { schemaTypes } from "./src/sanity/schemaTypes"
+import { schemaTypes, tiposUnicos } from "./src/sanity/schemaTypes"
 import { structure } from "./src/sanity/structure"
+
+// En los documentos únicos (Inicio, Configuración) solo se permite publicar,
+// descartar cambios y restaurar versiones: no duplicarlos ni borrarlos.
+const accionesDeUnicos = new Set(["publish", "discardChanges", "restore"])
 
 export default defineConfig({
   basePath: "/admin",
@@ -17,7 +21,8 @@ export default defineConfig({
   schema: {
     types: schemaTypes,
     templates: (anteriores) => [
-      ...anteriores,
+      // Los documentos únicos no aparecen en "Crear nuevo".
+      ...anteriores.filter(({ schemaType }) => !tiposUnicos.has(schemaType)),
       {
         // Al crear un proyecto desde "Proyectos por área", el área ya viene elegida.
         id: "proyecto-en-area",
@@ -29,5 +34,11 @@ export default defineConfig({
         }),
       },
     ],
+  },
+  document: {
+    actions: (acciones, { schemaType }) =>
+      tiposUnicos.has(schemaType)
+        ? acciones.filter(({ action }) => action && accionesDeUnicos.has(action))
+        : acciones,
   },
 })

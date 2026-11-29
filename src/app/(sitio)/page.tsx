@@ -4,19 +4,30 @@ import Slider from "@/components/landing/slider"
 import ImageButton from "@/components/landing/imageButton"
 import CardInicio from "@/components/landing/cardInicio"
 import { sanityFetch } from "@/sanity/lib/client"
-import { NOTICIAS, tituloConPeriodo, type Noticia } from "@/sanity/lib/queries"
+import { INICIO, NOTICIAS, encuadre, tituloConPeriodo, type Inicio, type Noticia } from "@/sanity/lib/queries"
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 }
 
 export default async function Home() {
-  // Proyectos marcados "Mostrar en el inicio" en el panel de Sanity.
-  const noticias = await sanityFetch<Noticia[]>({ query: NOTICIAS, tags: ["proyecto", "area"] })
+  const [inicio, noticias] = await Promise.all([
+    // Carrusel y bloque "Colabora": documento "Inicio" del panel de Sanity.
+    sanityFetch<Inicio | null>({ query: INICIO, tags: ["inicio"] }),
+    // Proyectos marcados "Mostrar en el inicio" en el panel de Sanity.
+    sanityFetch<Noticia[]>({ query: NOTICIAS, tags: ["proyecto", "area"] }),
+  ])
+  const diapositivas = inicio?.diapositivas?.filter((d) => d.imagen?.url && d.titulo) ?? []
+  const colabora = inicio?.colabora
 
   return (
     <>
-      <Slider />
+      {diapositivas.length > 0 ? (
+        <Slider diapositivas={diapositivas} />
+      ) : (
+        // Sin diapositivas, el título principal se mantiene para lectores de pantalla y buscadores.
+        <h1 className="sr-only">Fundación Género y Sociedad</h1>
+      )}
 
       {noticias.length > 0 && (
         <>
@@ -42,15 +53,18 @@ export default async function Home() {
         </>
       )}
 
-      <div>
-        <ImageButton
-          imageSrc="/images/inicio/imagen-colabora.webp"
-          title="Colabora con la Fundación GESO y ayúdanos a promover la equidad social."
-          description="Cada aporte que usted realiza se transforma en oportunidades reales para quienes más lo necesitan. Sus donaciones permiten financiar programas de educación, inclusión y desarrollo comunitario que buscan reducir las brechas sociales en nuestro país."
-          buttonText="Dona aquí"
-          buttonHref="/apoyanos"
-        />
-      </div>
+      {colabora?.imagen?.url && colabora.titulo && (
+        <div>
+          <ImageButton
+            imageSrc={colabora.imagen.url}
+            imagePosition={encuadre(colabora.imagen)}
+            title={colabora.titulo}
+            description={colabora.descripcion ?? ""}
+            buttonText={colabora.textoBoton}
+            buttonHref={colabora.enlace}
+          />
+        </div>
+      )}
 
     </>
   )

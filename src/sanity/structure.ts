@@ -5,6 +5,11 @@ export const structure: StructureResolver = (S) =>
   S.list()
     .title("Contenido del sitio")
     .items([
+      // Documentos únicos: se abren directamente, sin lista.
+      S.listItem()
+        .title("Inicio (carrusel y bloque Colabora)")
+        .id("inicio")
+        .child(S.document().schemaType("inicio").documentId("inicio").title("Inicio")),
       S.listItem()
         .title("Noticias del inicio")
         .child(
@@ -38,4 +43,12 @@ export const structure: StructureResolver = (S) =>
       S.documentTypeListItem("area").title("Áreas de proyectos"),
       S.divider(),
       S.documentTypeListItem("publicacion").title("Publicaciones"),
+      S.documentTypeListItem("alianza").title("Alianzas (logos)"),
+      S.divider(),
+      S.listItem()
+        .title("Configuración del sitio")
+        .id("configuracion")
+        .child(
+          S.document().schemaType("configuracion").documentId("configuracion").title("Configuración del sitio")
+        ),
     ])

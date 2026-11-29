@@ -2,8 +2,19 @@ import { FaFacebookF, FaInstagram, FaYoutube } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
+import type { Configuracion } from "@/sanity/lib/queries";
+import { telefonoInternacional } from "@/sanity/lib/configuracion";
 
-export default function Footer() {
+// Contacto y redes vienen de "Configuración del sitio" en el panel de Sanity.
+export default function Footer({ config }: { config: Configuracion }) {
+  const lineasDireccion = (config.direccion ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
+  const telefono = telefonoInternacional(config.telefono);
+  const redes = [
+    { href: config.facebook, nombre: "Facebook", Icono: FaFacebookF },
+    { href: config.instagram, nombre: "Instagram", Icono: FaInstagram },
+    { href: config.youtube, nombre: "YouTube", Icono: FaYoutube },
+  ].filter((r) => r.href);
+
   return (
     <footer className="w-full bg-geso-purple text-white" >
       
@@ -55,11 +66,16 @@ export default function Footer() {
             
             <div className="flex flex-col gap-2 text-left "> {/* lg:justify-self-end acomodo a la derecha, problemas de gap con responsive*/}
               <span className="font-semibold mb-2 text-xl  text-white">Contacto</span>
-              <p>Oficina: Curridabat, Abedules II, </p>
-              <p>No. 14-H, San José, Costa Rica.</p>
-              <p>Teléfono: <a href="tel:+50622712383" className="hover:underline">(506) 2271-2383</a></p>
-              <p>Email: <a href="mailto:info@generoysociedad.com" className="hover:underline [overflow-wrap:anywhere]">info@generoysociedad.com</a></p>
-            
+              {lineasDireccion.map((linea, i) => (
+                <p key={i}>{i === 0 ? `Oficina: ${linea}` : linea}</p>
+              ))}
+              {config.telefono && telefono && (
+                <p>Teléfono: <a href={`tel:${telefono}`} className="hover:underline">{config.telefono}</a></p>
+              )}
+              {config.email && (
+                <p>Email: <a href={`mailto:${config.email}`} className="hover:underline [overflow-wrap:anywhere]">{config.email}</a></p>
+              )}
+
             </div>
           </div>
 
@@ -81,15 +97,11 @@ export default function Footer() {
           <div className="flex flex-col gap-5">
             <span className="font-semibold text-xl text-white">Redes</span>
             <div className="flex gap-4 space-x-6 ">
-              <Link href="https://www.facebook.com/FundacionGESO#" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Fundación GESO" className="hover:text-geso-yellow">
-                <FaFacebookF size={30} />
-              </Link>
-              <Link href="https://www.instagram.com/fundaciongeso/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Fundación GESO" className="hover:text-geso-yellow">
-                <FaInstagram size={30} />
-              </Link>
-              <Link href="https://www.youtube.com/channel/UCGghK4Q0ZFTG6lOay5qO1BQ" target="_blank" rel="noopener noreferrer" aria-label="YouTube de Fundación GESO" className="hover:text-geso-yellow">
-                <FaYoutube size={30} />
-              </Link>
+              {redes.map(({ href, nombre, Icono }) => (
+                <Link key={nombre} href={href!} target="_blank" rel="noopener noreferrer" aria-label={`${nombre} de Fundación GESO`} className="hover:text-geso-yellow">
+                  <Icono size={30} />
+                </Link>
+              ))}
             </div>
           </div>
 

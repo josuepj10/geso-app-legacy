@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import IconMarquee from "@/components/IconMarquee"
 import ImageGESO from "@/components/imageGESO"
 import Alianzas from "@/components/nosotrosComponents/alianzas"
+import { sanityFetch } from "@/sanity/lib/client"
+import { ALIANZAS, type Alianza } from "@/sanity/lib/queries"
 
 export const metadata: Metadata = {
   title: "Nuestras alianzas",
@@ -10,7 +12,10 @@ export const metadata: Metadata = {
   alternates: { canonical: "/nosotros/alianzas" },
 }
 
-export default function AlianzasPage() {
+export default async function AlianzasPage() {
+  // Logos de "Alianzas (logos)" en el panel de Sanity, en el orden indicado allí.
+  const alianzas = await sanityFetch<Alianza[]>({ query: ALIANZAS, tags: ["alianza"] })
+
   return (
     <>
       <ImageGESO 
@@ -29,11 +34,15 @@ export default function AlianzasPage() {
 
         </div>
 
-        <p className="text-center text-xl text-geso-ink mb-2 font-bold">
-          Somos miembros de:
-        </p>
+        {alianzas.length > 0 && (
+          <>
+            <p className="text-center text-xl text-geso-ink mb-2 font-bold">
+              Somos miembros de:
+            </p>
 
-        <IconMarquee />
+            <IconMarquee logos={alianzas} />
+          </>
+        )}
 
         <Alianzas />
       </div>    

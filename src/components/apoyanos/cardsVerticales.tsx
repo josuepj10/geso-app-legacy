@@ -10,11 +10,15 @@ const VolunteerIcon = dynamic(() => import("./lottieVolunteer"), { ssr: false, l
 const HighFiveIcon = dynamic(() => import("./lottieHighFive"), { ssr: false, loading: Placeholder });
 const PartnershipIcon = dynamic(() => import("./lottiePartnership"), { ssr: false, loading: Placeholder });
 
-// Enlaces provisionales por correo hasta que GESO defina el método de donación
-// y los canales de voluntariado y alianzas.
-const CONTACTO = "mailto:info@generoysociedad.com";
+// Los enlaces de los botones vienen de "Configuración del sitio" en el panel de Sanity.
+// Si alguno está vacío, esa tarjeta se muestra sin botón.
+export interface EnlacesApoyo {
+  donar?: string;
+  voluntariado?: string;
+  alianzas?: string;
+}
 
-export default function Verticales() {
+export default function Verticales({ enlaces }: { enlaces: EnlacesApoyo }) {
   return (
     <div className="flex flex-wrap lg:grid lg:grid-cols-3 justify-center gap-8 max-w-[1420px] mx-auto">
       <CardIcons
@@ -32,7 +36,7 @@ export default function Verticales() {
           </div>
         }
         button="Donar ahora"
-        href={`${CONTACTO}?subject=${encodeURIComponent("Donación")}`}
+        href={enlaces.donar}
         animation={VolunteerIcon}
         animationDelay={0}
       />
@@ -54,7 +58,7 @@ export default function Verticales() {
           </div>
         }
         button="Postúlate como voluntaria/o"
-        href={`${CONTACTO}?subject=${encodeURIComponent("Voluntariado")}`}
+        href={enlaces.voluntariado}
         animation={HighFiveIcon}
         animationDelay={700}
       />
@@ -73,7 +77,7 @@ export default function Verticales() {
           </div>
         }
         button="Conversemos sobre alianzas"
-        href={`${CONTACTO}?subject=${encodeURIComponent("Alianza institucional")}`}
+        href={enlaces.alianzas}
         animation={PartnershipIcon}
         animationDelay={1400}
       />

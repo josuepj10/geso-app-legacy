@@ -16,7 +16,8 @@ export interface CardProps {
   /** Componente de animación Lottie; recibe el ref para reproducirla y avisa cuando cargó. */
   animation?: React.ComponentType<AnimationProps>;
   button: string;
-  href: string;
+  /** Si está vacío, la tarjeta se muestra sin botón. */
+  href?: string;
   animationDelay?: number;
 }
 

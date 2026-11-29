@@ -3,11 +3,14 @@ import Footer from "@/components/footer"
 import BarHeader from "@/components/menu/barheader"
 import MovilMenu from "@/components/menu/movilMenu"
 import { MotionProvider } from "@/components/motion-provider"
+import { obtenerConfiguracion } from "@/sanity/lib/configuracion"
 
 // Estructura común de las páginas públicas: menú, contenido y footer.
 // Los estilos globales se cargan aquí (y no en el layout raíz) para que el
 // panel de Sanity en /admin no reciba los estilos del sitio.
-export function SiteChrome({ children }: { children: React.ReactNode }) {
+export async function SiteChrome({ children }: { children: React.ReactNode }) {
+  const config = await obtenerConfiguracion()
+
   return (
     <>
       {/* Enlace para saltar el menú con el teclado; solo se ve al recibir foco */}
@@ -38,7 +41,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         </main>
 
         {/* Footer */}
-        <Footer />
+        <Footer config={config} />
       </MotionProvider>
     </>
   )
