@@ -2,8 +2,9 @@
 
 import { motion } from "framer-motion"
 import { Navbar } from "@/components/menu/navbar"
+import type { MenuItem } from "@/components/menu/menuItems"
 
-export default function BarHeader() {
+export default function BarHeader({ menu }: { menu: MenuItem[] }) {
   
   return (
     <motion.div
@@ -16,7 +17,7 @@ export default function BarHeader() {
                  lg:px-6 lg:py-2 
                  z-50 px-3 "
     >
-      <Navbar />
+      <Navbar items={menu} />
     </motion.div>
   )
 }

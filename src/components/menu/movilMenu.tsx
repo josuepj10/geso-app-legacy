@@ -6,12 +6,12 @@ import { motion, AnimatePresence } from "framer-motion"
 import { X, ChevronDown } from "lucide-react"
 import { FaBars } from "react-icons/fa"
 import { usePathname } from "next/navigation"
-import { menuItems } from "@/components/menu/menuItems"
+import type { MenuItem } from "@/components/menu/menuItems"
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
 
 // Panel modal (Radix Dialog vía Sheet): atrapa el foco, cierra con Escape,
 // bloquea el scroll de fondo y devuelve el foco al botón al cerrar.
-export default function MovilMenu() {
+export default function MovilMenu({ items }: { items: MenuItem[] }) {
   const [isOpen, setIsOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
   const pathname = usePathname()
@@ -78,7 +78,7 @@ export default function MovilMenu() {
         <div className="w-full h-full overflow-y-auto relative flex flex-col items-center justify-start">
           <nav aria-label="Menú principal" className="flex flex-col gap-6 max-w-sm pt-12 w-full text-center px-2">
 
-            {menuItems.map((item) => {
+            {items.map((item) => {
               // Determinamos si algún hijo está activo (boolean)
               const hasActiveChild = item.children?.some((child) =>
                 isRouteActive(child.href)

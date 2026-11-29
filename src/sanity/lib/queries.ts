@@ -146,3 +146,52 @@ export interface Alianza {
 export const ALIANZAS = `*[_type == "alianza" && defined(logo.asset)] | order(orden asc){
   _id, nombre, "logo": logo.asset->url
 }`
+
+// ---------- Eventos y GESO en medios ----------
+
+const IMAGEN_OPCIONAL = `"imagen": imagen{ "url": asset->url, hotspot{ x, y } }`
+
+export interface TarjetaEvento {
+  _id: string
+  titulo: string
+  fechaInicio: string
+  fechaFin?: string
+  horario?: string
+  modalidad?: "presencial" | "virtual" | "hibrida"
+  lugar?: string
+  descripcion?: PortableTextBlock[]
+  imagen?: ImagenConFoco | null
+  textoBoton?: string
+  href?: string
+}
+
+export const EVENTOS = `*[_type == "evento" && defined(fechaInicio)] | order(fechaInicio asc){
+  _id, titulo, fechaInicio, fechaFin, horario, modalidad, lugar, descripcion, ${IMAGEN_OPCIONAL}, ${BOTON}
+}`
+
+export interface TarjetaAparicion {
+  _id: string
+  titulo: string
+  medio: string
+  tipo?: string
+  fecha: string
+  resumen?: string
+  imagen?: ImagenConFoco | null
+  textoBoton?: string
+  href?: string
+}
+
+export const APARICIONES = `*[_type == "aparicion" && defined(fecha)] | order(fecha desc){
+  _id, titulo, medio, tipo, fecha, resumen, ${IMAGEN_OPCIONAL}, ${BOTON}
+}`
+
+/** Secciones opcionales que tienen contenido publicado (deciden menú, sitemap e indexación). */
+export interface Secciones {
+  eventos: boolean
+  medios: boolean
+}
+
+export const SECCIONES = `{
+  "eventos": count(*[_type == "evento" && defined(fechaInicio)]) > 0,
+  "medios": count(*[_type == "aparicion" && defined(fecha)]) > 0
+}`

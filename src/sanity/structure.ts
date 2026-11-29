@@ -43,6 +43,22 @@ export const structure: StructureResolver = (S) =>
       S.documentTypeListItem("area").title("Áreas de proyectos"),
       S.divider(),
       S.documentTypeListItem("publicacion").title("Publicaciones"),
+      S.listItem()
+        .title("Eventos")
+        .schemaType("evento")
+        .child(
+          S.documentTypeList("evento")
+            .title("Eventos")
+            .defaultOrdering([{ field: "fechaInicio", direction: "desc" }])
+        ),
+      S.listItem()
+        .title("GESO en medios")
+        .schemaType("aparicion")
+        .child(
+          S.documentTypeList("aparicion")
+            .title("GESO en medios")
+            .defaultOrdering([{ field: "fecha", direction: "desc" }])
+        ),
       S.documentTypeListItem("alianza").title("Alianzas (logos)"),
       S.divider(),
       S.listItem()
