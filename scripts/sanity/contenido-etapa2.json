@@ -1,0 +1,69 @@
+{
+  "diapositivas": [
+    {
+      "imagen": "/images/inicio/fundadora.webp",
+      "alt": "Integrante de GESO habla con un micrófono durante una actividad",
+      "encuadre": {
+        "x": 0.7,
+        "y": 0.5
+      },
+      "titulo": "Fundación Género\ny Sociedad",
+      "tituloLargo": false
+    },
+    {
+      "imagen": "/images/inicio/abajo-inicio.webp",
+      "alt": "Cuatro personas sonrientes abrazadas en círculo, vistas desde abajo",
+      "titulo": "Democracia de género y\nparticipación ciudadana",
+      "tituloLargo": true,
+      "texto": "Iniciativas que promueven la igualdad en\nla toma de decisiones y en las políticas\npúblicas locales y nacionales.",
+      "boton": {
+        "texto": "Conocer más",
+        "enlace": "/proyectos/democracia-de-genero-y-participacion-ciudadana"
+      }
+    }
+  ],
+  "colabora": {
+    "imagen": "/images/inicio/imagen-colabora.webp",
+    "titulo": "Colabora con la Fundación GESO y ayúdanos a promover la equidad social.",
+    "descripcion": "Cada aporte que usted realiza se transforma en oportunidades reales para quienes más lo necesitan. Sus donaciones permiten financiar programas de educación, inclusión y desarrollo comunitario que buscan reducir las brechas sociales en nuestro país.",
+    "textoBoton": "Dona aquí",
+    "enlace": "/apoyanos"
+  },
+  "configuracion": {
+    "direccion": "Curridabat, Abedules II,\nNo. 14-H, San José, Costa Rica.",
+    "telefono": "(506) 2271-2383",
+    "email": "info@generoysociedad.com",
+    "facebook": "https://www.facebook.com/FundacionGESO",
+    "instagram": "https://www.instagram.com/fundaciongeso/",
+    "youtube": "https://www.youtube.com/channel/UCGghK4Q0ZFTG6lOay5qO1BQ",
+    "enlaceDonar": "mailto:info@generoysociedad.com?subject=Donaci%C3%B3n",
+    "enlaceVoluntariado": "mailto:info@generoysociedad.com?subject=Voluntariado",
+    "enlaceAlianzas": "mailto:info@generoysociedad.com?subject=Alianza%20institucional"
+  },
+  "alianzas": [
+    {
+      "_id": "alianza-rednam",
+      "nombre": "REDNAM, Red Nacional de Organizaciones Civiles para las Migraciones",
+      "logo": "/images/iconos-marquee/rednam.webp",
+      "orden": 1
+    },
+    {
+      "_id": "alianza-red-cepaz",
+      "nombre": "Red CEPAZ",
+      "logo": "/images/iconos-marquee/redcepaz.webp",
+      "orden": 2
+    },
+    {
+      "_id": "alianza-foro-permanente-sobre-poblacion-migrante-y-refugiada",
+      "nombre": "Foro Permanente sobre Población Migrante y Refugiada",
+      "logo": "/images/iconos-marquee/foro.webp",
+      "orden": 3
+    },
+    {
+      "_id": "alianza-canaess",
+      "nombre": "CANAESS, Cámara Nacional de la Economía Social Solidaria",
+      "logo": "/images/iconos-marquee/canaess.webp",
+      "orden": 4
+    }
+  ]
+}

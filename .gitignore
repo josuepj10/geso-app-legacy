@@ -42,3 +42,6 @@ next-env.d.ts
 
 # plantilla de variables de entorno (sin valores)
 !.env.example
+
+# respaldos del contenido de Sanity (se guardan en el Drive de GESO)
+/respaldos/

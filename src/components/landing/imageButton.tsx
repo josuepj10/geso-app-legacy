@@ -3,14 +3,18 @@ import Link from "next/link";
 
 interface ImageButtonProps {
   imageSrc: string;
+  /** Encuadre CSS de la foto (punto focal elegido en el panel). */
+  imagePosition?: string;
   title: string;
   description: string;
-  buttonText: string;
-  buttonHref: string;
+  /** Si falta el texto o el enlace, no se muestra el botón. */
+  buttonText?: string;
+  buttonHref?: string;
 }
 
 export default function ImageButton({
   imageSrc,
+  imagePosition,
   title,
   description,
   buttonText,
@@ -27,6 +31,7 @@ export default function ImageButton({
         fill
         sizes="100vw"
         className="object-cover"
+        style={{ objectPosition: imagePosition }}
         />
       </div>
 
@@ -44,10 +49,13 @@ export default function ImageButton({
           {title}
           </h2>
 
+          {description && (
           <p className="text-geso-ink text-lg mb-4">
           {description}
           </p>
+          )}
 
+          {buttonText && buttonHref && (
           <Link
           href={buttonHref}
           className="
@@ -58,6 +66,7 @@ export default function ImageButton({
           >
           {buttonText}
           </Link>
+          )}
         </article>
       </div>
     </section>

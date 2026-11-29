@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { Fragment, useEffect, useState } from "react"
 import { Swiper, SwiperSlide } from "swiper/react"
 import type { Swiper as SwiperInstance } from "swiper"
 import { A11y, Autoplay, Pagination } from "swiper/modules"
@@ -8,6 +8,7 @@ import { useReducedMotion } from "framer-motion"
 import { Pause, Play } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link";
+import { encuadre, type Diapositiva } from "@/sanity/lib/queries"
 
 // Importar estilos de Swiper
 import "swiper/css"
@@ -15,57 +16,42 @@ import "swiper/css/a11y"
 import "swiper/css/pagination"
 import "./slider.css"
 
-const slides = [
-  {
-    image: "/images/inicio/fundadora.webp",
-    alt: "Integrante de GESO habla con un micrófono durante una actividad",
-    title: (
-      <>
-        Fundación Género
-        <div className="xl:pt-4">y Sociedad</div>
-      </>
-    ),
-    text: null,
-    button: null,
-  },
-  {
-    image: "/images/inicio/abajo-inicio.webp",
-    alt: "Cuatro personas sonrientes abrazadas en círculo, vistas desde abajo",
-    title: (
-      <>
-        <div className="xl:text-[48px]">
-          Democracia de género y
-          <div className="xl:pt-3">participación ciudadana</div>
-        </div>
-      </>
-    ),
-    text: (
-      <>
-        Iniciativas que promueven la igualdad en <br></br>la toma de decisiones y en las políticas <br></br> públicas locales y nacionales.
-      </>
-    ),
-    button: {
-      label: "Conocer más",
-      href: "/proyectos/democracia-de-genero-y-participacion-ciudadana",
-    },
-  },
-]
+const lineas = (texto?: string) => (texto ?? "").split("\n").map((l) => l.trim()).filter(Boolean)
 
-export default function Slider() {
+// Título con el mismo diseño de antes: primera línea y luego un bloque por cada línea
+// adicional. Un título largo usa letra un poco más pequeña en pantallas grandes.
+function TituloDiapositiva({ titulo, largo }: { titulo: string; largo?: boolean }) {
+  const [primera, ...resto] = lineas(titulo)
+  const contenido = (
+    <>
+      {primera}
+      {resto.map((linea, i) => (
+        <div key={i} className={largo ? "xl:pt-3" : "xl:pt-4"}>{linea}</div>
+      ))}
+    </>
+  )
+  return largo ? <div className="xl:text-[48px]">{contenido}</div> : contenido
+}
+
+// El contenido viene de Sanity (documento "Inicio" → Carrusel).
+export default function Slider({ diapositivas }: { diapositivas: Diapositiva[] }) {
   const [swiper, setSwiper] = useState<SwiperInstance | null>(null)
   // null = la persona no ha usado el botón; entonces manda la preferencia del sistema.
   const [pausaManual, setPausaManual] = useState<boolean | null>(null)
   const reducirMovimiento = useReducedMotion()
+
+  // Con una sola foto no hay avance automático ni botón de pausa.
+  const varias = diapositivas.length > 1
 
   // Si el sistema pide reducir movimiento, el carrusel empieza pausado.
   const paused = pausaManual ?? Boolean(reducirMovimiento)
 
   // Sincroniza el avance automático de Swiper con el estado de pausa.
   useEffect(() => {
-    if (!swiper) return
+    if (!swiper || !varias) return
     if (paused) swiper.autoplay.stop()
     else swiper.autoplay.start()
-  }, [paused, swiper])
+  }, [paused, swiper, varias])
 
   const togglePausa = () => setPausaManual(!paused)
 
@@ -87,27 +73,31 @@ export default function Slider() {
         spaceBetween={0}
         slidesPerView={1}
         pagination={{ clickable: true }}
-        autoplay={{
-          delay: 6000,
-          disableOnInteraction: false,
-          pauseOnMouseEnter: true,
-        }}
+        autoplay={
+          varias && {
+            delay: 6000,
+            disableOnInteraction: false,
+            pauseOnMouseEnter: true,
+          }
+        }
         speed={700} // Duración de la animación
         effect="slide"
-        loop
+        loop={varias}
       >
-        {slides.map((slide, index) => {
+        {diapositivas.map((slide, index) => {
           // El título de la primera diapositiva es el h1 del inicio.
           const Heading = index === 0 ? "h1" : "h2"
+          const texto = lineas(slide.texto)
           return (
-          <SwiperSlide key={index}>
+          <SwiperSlide key={slide._key}>
             <div className="relative w-full h-[calc(100vh-4rem)] lg:h-[calc(100vh-5rem)] overflow-hidden">
               <Image
-                src={slide.image}
-                alt={slide.alt}
+                src={slide.imagen.url}
+                alt={slide.imagen.alt ?? ""}
                 fill
                 sizes="100vw"
-                className={`object-cover ${index === 0 ? "object-[70%_center]" : ""}`}
+                className="object-cover"
+                style={{ objectPosition: encuadre(slide.imagen) }}
                 priority={index === 0}
                 loading={index === 0 ? "eager" : "lazy"}
               />
@@ -125,22 +115,29 @@ export default function Slider() {
 
                 {/* Título */}
                 <Heading className="xl:text-6xl text-[40px] font-bold text-white">
-                  {slide.title}
+                  <TituloDiapositiva titulo={slide.titulo} largo={slide.tituloLargo} />
                 </Heading>
 
-                {/* Texto opcional */}
-                {slide.text && (
-                  <p className="md:text-[26px] text-lg text-white mt-3 sm:mt-4">{slide.text}</p>
+                {/* Texto opcional (cada Enter del panel es un salto de línea) */}
+                {texto.length > 0 && (
+                  <p className="md:text-[26px] text-lg text-white mt-3 sm:mt-4">
+                    {texto.map((linea, i) => (
+                      <Fragment key={i}>
+                        {i > 0 && <br />}
+                        {linea}
+                      </Fragment>
+                    ))}
+                  </p>
                 )}
 
-                {/* Botón opcional */}
-                {slide.button && (
+                {/* Botón opcional: solo aparece si tiene texto y enlace */}
+                {slide.boton?.texto && slide.boton.enlace && (
                   <Link
-                    href={slide.button.href}
+                    href={slide.boton.enlace}
                     className="self-start mt-4 sm:mt-5 px-2 w-full sm:w-[180px] py-4 text-lg bg-geso-yellow text-geso-purple
                               rounded-4xl inline-block text-center font-semibold "
                   >
-                    {slide.button.label}
+                    {slide.boton.texto}
                   </Link>
                 )}
               </div>
@@ -151,6 +148,7 @@ export default function Slider() {
       </Swiper>
 
       {/* Pausar o reanudar el avance automático (WCAG 2.2.2) */}
+      {varias && (
       <button
         type="button"
         onClick={togglePausa}
@@ -162,6 +160,7 @@ export default function Slider() {
       >
         {paused ? <Play aria-hidden="true" className="h-5 w-5" /> : <Pause aria-hidden="true" className="h-5 w-5" />}
       </button>
+      )}
     </section>
   )
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Reveal } from "@/components/reveal"
 import Verticales from "@/components/apoyanos/cardsVerticales"
+import { obtenerConfiguracion } from "@/sanity/lib/configuracion"
 
 export const metadata: Metadata = {
   title: "Apóyanos",
@@ -9,7 +10,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/apoyanos" },
 }
 
-export default function ApoyoPage() {
+export default async function ApoyoPage() {
+  const config = await obtenerConfiguracion()
 
   return (
     <section className="flex flex-col items-center gap-8">
@@ -27,7 +29,13 @@ export default function ApoyoPage() {
         </Reveal>
       </div>  
 
-      <Verticales/>
+      <Verticales
+        enlaces={{
+          donar: config.enlaceDonar,
+          voluntariado: config.enlaceVoluntariado,
+          alianzas: config.enlaceAlianzas,
+        }}
+      />
       
       <div className="leading-relaxed text-geso-ink text-lg text-center my-12 mx-auto max-w-[1050px]">
           
