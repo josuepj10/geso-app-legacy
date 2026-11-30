@@ -9,7 +9,7 @@ Es un sitio Next.js con páginas estáticas. El **carrusel y el bloque "Colabora
 | Pieza | Versión o servicio |
 | --- | --- |
 | Framework | Next.js 16 (App Router), React 19, TypeScript |
-| Contenido | Sanity (panel en `/admin`, proyecto `81jm3n1f`, dataset `production`) |
+| Contenido | Sanity (panel en `/admin` y en https://geso.sanity.studio, proyecto `81jm3n1f`, dataset `production`) |
 | Estilos | Tailwind CSS 4, componentes de shadcn/ui (`button`, `sheet`) |
 | Animaciones | framer-motion, Swiper (carrusel), Lottie (Apóyanos) |
 | Hosting | Vercel, con despliegue automático desde `main` |
@@ -50,6 +50,7 @@ Están descritas en `.env.example`. **Ninguna es obligatoria:** el sitio compila
 - Cada push a `main` se publica automáticamente en www.fundaciongeso.com.
 - Cada pull request genera una vista previa en Vercel, con su enlace en el propio PR. Revisarla en móvil y escritorio antes de fusionar.
 - No se trabaja directo sobre `main`: cada cambio va en su rama y entra por pull request.
+- **Panel publicado en sanity.studio:** el mismo panel está en https://geso.sanity.studio, independiente de Vercel y del dominio. Esa copia no se actualiza con los despliegues: después de cambiar esquemas o `sanity.config.ts`, publicarla de nuevo con `npx sanity deploy` (requiere `npx sanity login` con una cuenta Administrador; la configuración está en `sanity.cli.ts`).
 - **Contenido de Sanity:** no hace falta desplegar. Cada página vuelve a consultar Sanity como máximo cada 5 minutos (`REVALIDAR_CADA` en `src/sanity/lib/client.ts`), así que lo publicado en `/admin` aparece en la siguiente visita pasados esos minutos. Con el webhook configurado, aparece en segundos.
 
 ### Webhook de Sanity (opcional)

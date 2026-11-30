@@ -45,3 +45,10 @@ next-env.d.ts
 
 # respaldos del contenido de Sanity (se guardan en el Drive de GESO)
 /respaldos/
+
+# archivos temporales de la CLI de Sanity (sanity build / deploy)
+/.sanity/
+/dist/
+
+# documentos exportados a Word (se comparten fuera del repositorio)
+/documentos-word/
