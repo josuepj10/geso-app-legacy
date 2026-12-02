@@ -1,19 +1,14 @@
-import { FaFacebookF, FaInstagram, FaYoutube } from "react-icons/fa";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import Image from "next/image";
 import type { Configuracion } from "@/sanity/lib/queries";
 import { telefonoInternacional } from "@/sanity/lib/configuracion";
+import { RedesSociales, soloRedes } from "@/components/redes-sociales";
 
 // Contacto y redes vienen de "Configuración del sitio" en el panel de Sanity.
 export default function Footer({ config }: { config: Configuracion }) {
   const lineasDireccion = (config.direccion ?? "").split("\n").map((l) => l.trim()).filter(Boolean);
   const telefono = telefonoInternacional(config.telefono);
-  const redes = [
-    { href: config.facebook, nombre: "Facebook", Icono: FaFacebookF },
-    { href: config.instagram, nombre: "Instagram", Icono: FaInstagram },
-    { href: config.youtube, nombre: "YouTube", Icono: FaYoutube },
-  ].filter((r) => r.href);
 
   return (
     <footer className="w-full bg-geso-purple text-white" >
@@ -96,13 +91,12 @@ export default function Footer({ config }: { config: Configuracion }) {
             
           <div className="flex flex-col gap-5">
             <span className="font-semibold text-xl text-white">Redes</span>
-            <div className="flex gap-4 space-x-6 ">
-              {redes.map(({ href, nombre, Icono }) => (
-                <Link key={nombre} href={href!} target="_blank" rel="noopener noreferrer" aria-label={`${nombre} de Fundación GESO`} className="hover:text-geso-yellow">
-                  <Icono size={30} />
-                </Link>
-              ))}
-            </div>
+            <RedesSociales
+              redes={soloRedes(config)}
+              tamano={30}
+              className="flex gap-4 space-x-6 "
+              enlaceClassName="hover:text-geso-yellow"
+            />
           </div>
 
           

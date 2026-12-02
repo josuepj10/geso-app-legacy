@@ -3,8 +3,9 @@
 import { motion } from "framer-motion"
 import { Navbar } from "@/components/menu/navbar"
 import type { MenuItem } from "@/components/menu/menuItems"
+import type { Redes } from "@/components/redes-sociales"
 
-export default function BarHeader({ menu }: { menu: MenuItem[] }) {
+export default function BarHeader({ menu, redes }: { menu: MenuItem[]; redes: Redes }) {
   
   return (
     <motion.div
@@ -17,7 +18,7 @@ export default function BarHeader({ menu }: { menu: MenuItem[] }) {
                  lg:px-6 lg:py-2 
                  z-50 px-3 "
     >
-      <Navbar items={menu} />
+      <Navbar items={menu} redes={redes} />
     </motion.div>
   )
 }
