@@ -8,8 +8,9 @@ import { motion, AnimatePresence } from "framer-motion"
 import { useState, useEffect, useRef } from "react"
 import NavbarButton from "@/components/menu/navbarbutton"
 import type { MenuItem } from "@/components/menu/menuItems"
+import { RedesSociales, type Redes } from "@/components/redes-sociales"
 
-export function Navbar({ items }: { items: MenuItem[] }) {
+export function Navbar({ items, redes }: { items: MenuItem[]; redes: Redes }) {
   const pathname = usePathname()
   const [openDropdown, setOpenDropdown] = useState<string | null>(null)
   const dropdownRef = useRef<HTMLDivElement | null>(null)
@@ -54,6 +55,7 @@ export function Navbar({ items }: { items: MenuItem[] }) {
           />
         </Link>
 
+        <div className="flex items-center gap-6 xl:gap-8">
         {/* Menú Desktop */}
         <nav aria-label="Menú principal" className="hidden md:flex md:gap-8">
           {items.map((item) => {
@@ -161,6 +163,17 @@ export function Navbar({ items }: { items: MenuItem[] }) {
             )
           })}
         </nav>
+
+        {/* Redes sociales (de "Configuración del sitio"). En celular dejan libre
+            el espacio del botón del menú, que está fijo a la derecha. Entre 768 y
+            1023 px el menú ocupa todo el ancho, así que ahí solo están en el footer. */}
+        <RedesSociales
+          redes={redes}
+          tamano={20}
+          className="flex items-center gap-4 mr-[72px] md:hidden lg:flex lg:mr-0 lg:border-l lg:border-geso-line lg:pl-6 xl:pl-8"
+          enlaceClassName="text-geso-purple hover:text-geso-ink transition-colors duration-300"
+        />
+        </div>
       </div>
     </header>
   )

@@ -4,6 +4,7 @@ import BarHeader from "@/components/menu/barheader"
 import MovilMenu from "@/components/menu/movilMenu"
 import { MotionProvider } from "@/components/motion-provider"
 import { construirMenu } from "@/components/menu/menuItems"
+import { soloRedes } from "@/components/redes-sociales"
 import { obtenerConfiguracion } from "@/sanity/lib/configuracion"
 import { obtenerSecciones } from "@/sanity/lib/secciones"
 
@@ -29,7 +30,7 @@ export async function SiteChrome({ children }: { children: React.ReactNode }) {
       {/* Las animaciones se reducen si el sistema lo pide */}
       <MotionProvider>
         {/* Navbar fijo */}
-        <BarHeader menu={menu} />
+        <BarHeader menu={menu} redes={soloRedes(config)} />
 
         {/* Menú móvil */}
         <div className="lg:hidden">

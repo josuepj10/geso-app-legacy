@@ -127,13 +127,14 @@ export interface Configuracion {
   facebook?: string
   instagram?: string
   youtube?: string
+  tiktok?: string
   enlaceDonar?: string
   enlaceVoluntariado?: string
   enlaceAlianzas?: string
 }
 
 export const CONFIGURACION = `*[_id == "configuracion"][0]{
-  direccion, telefono, email, facebook, instagram, youtube,
+  direccion, telefono, email, facebook, instagram, youtube, tiktok,
   enlaceDonar, enlaceVoluntariado, enlaceAlianzas
 }`
 

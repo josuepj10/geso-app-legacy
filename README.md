@@ -2,7 +2,7 @@
 
 Código del sitio [www.fundaciongeso.com](https://www.fundaciongeso.com), de la Fundación Género y Sociedad (GESO), Costa Rica.
 
-Es un sitio Next.js con páginas estáticas. El **carrusel y el bloque "Colabora" del inicio, las noticias del inicio, los proyectos, las áreas, las publicaciones, los eventos, las apariciones en medios, los logos de alianzas, el contacto y las redes del footer y los botones de Apóyanos** se editan en el panel de Sanity (`/admin`) y el sitio se actualiza solo: en unos 5 minutos, o en segundos si el webhook está configurado. Los textos fijos de Nosotros y Apóyanos y el menú siguen escritos en el código.
+Es un sitio Next.js con páginas estáticas. El **carrusel y el bloque "Colabora" del inicio, las noticias del inicio, los proyectos, las áreas, las publicaciones, los eventos, las apariciones en medios, los logos de alianzas, el contacto del footer, las redes sociales (encabezado y footer) y los botones de Apóyanos** se editan en el panel de Sanity (`/admin`) y el sitio se actualiza solo: en unos 5 minutos, o en segundos si el webhook está configurado. Los textos fijos de Nosotros y Apóyanos y el menú siguen escritos en el código.
 
 ## Tecnología
 
@@ -109,7 +109,8 @@ public/images/            Imágenes que siguen en el código
 | Notas, entrevistas y podcasts sobre GESO | "GESO en medios" |
 | Botón de un proyecto o publicación | Texto del botón + PDF o enlace externo |
 | Logos de "Somos miembros de" (Alianzas) | "Alianzas (logos)" |
-| Dirección, teléfono, correo y redes del footer | "Configuración del sitio" |
+| Dirección, teléfono y correo del footer | "Configuración del sitio" |
+| Redes sociales (Facebook, Instagram, YouTube, TikTok) del encabezado y el footer | "Configuración del sitio" → Redes sociales |
 | Enlaces de los botones de Apóyanos | "Configuración del sitio" → Botones de Apóyanos |
 
 **En el código:**

@@ -18,7 +18,7 @@ export const configuracion = defineType({
   type: "document",
   fieldsets: [
     { name: "contacto", title: "Contacto (footer)", options: { collapsible: true, collapsed: false } },
-    { name: "redes", title: "Redes sociales (footer)", options: { collapsible: true, collapsed: false } },
+    { name: "redes", title: "Redes sociales (encabezado y footer)", options: { collapsible: true, collapsed: false } },
     { name: "apoyanos", title: "Botones de Apóyanos", options: { collapsible: true, collapsed: false } },
   ],
   fields: [
@@ -46,6 +46,7 @@ export const configuracion = defineType({
     defineField({ name: "facebook", title: "Facebook", type: "url", fieldset: "redes" }),
     defineField({ name: "instagram", title: "Instagram", type: "url", fieldset: "redes" }),
     defineField({ name: "youtube", title: "YouTube", type: "url", fieldset: "redes" }),
+    defineField({ name: "tiktok", title: "TikTok", type: "url", fieldset: "redes" }),
     enlaceApoyo("enlaceDonar", "Enlace de \"Donar ahora\""),
     enlaceApoyo("enlaceVoluntariado", "Enlace de \"Postúlate como voluntaria/o\""),
     enlaceApoyo("enlaceAlianzas", "Enlace de \"Conversemos sobre alianzas\""),

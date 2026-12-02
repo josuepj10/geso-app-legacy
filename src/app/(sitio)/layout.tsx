@@ -25,7 +25,7 @@ export default async function SitioLayout({ children }: { children: React.ReactN
           addressCountry: "CR",
         }
       : undefined,
-    sameAs: [config.facebook, config.instagram, config.youtube].filter(Boolean),
+    sameAs: [config.facebook, config.instagram, config.youtube, config.tiktok].filter(Boolean),
   }
 
   return (
